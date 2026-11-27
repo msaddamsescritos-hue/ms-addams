@@ -14,11 +14,22 @@ const themes=[
 ];
 const selected=new Map();
 let active='todos';
+let applyFilters=null;
+let changeSelection=null;
+document.addEventListener('msaddams:select-feeling',event=>{
+ const feeling=event.detail?.feeling;
+ if(!themes.some(t=>t[0]===feeling))return;
+ active=feeling;
+ if(changeSelection)changeSelection(feeling);
+ else document.body.dataset.addamsFeeling=feeling;
+});
 async function init(){
  const {data,error}=await client.from('chapters')
   .select('slug,title,feeling_theme,published,scheduled_at')
   .or('and(published.eq.true,scheduled_at.is.null),scheduled_at.lte.'+new Date().toISOString());
  if(error||!data?.length)return; // Migração ainda não instalada ou biblioteca vazia.
+ active=themes.some(t=>t[0]===document.body.dataset.addamsFeeling)
+   ? document.body.dataset.addamsFeeling : active;
  for(const chapter of data) {
    const category=window.ADDAMS_FEELINGS?.effective(chapter) ||
       chapter.feeling_theme || 'outros';
@@ -50,17 +61,19 @@ async function init(){
   result.textContent=found?(visible+' manuscrito(s) exibido(s) · '+label+
     (visible?'':' · Experimente outro sentimento ou desative o filtro de favoritos.')):'Aguardando biblioteca...';
  }
+ changeSelection=feeling=>{
+   if(!themes.some(([value])=>value===feeling))return;
+   active=feeling;
+   controls.querySelectorAll('button').forEach(b=>{
+     b.setAttribute('aria-pressed',String(b.dataset.feeling===active));
+   });
+   apply();
+ };
  for(const [value,label] of themes){
   const button=el('button','v4-feeling-chip',label);
   button.type='button';button.dataset.feeling=value;
   button.setAttribute('aria-pressed',String(value===active));
-  button.addEventListener('click',()=>{
-   active=value;
-   controls.querySelectorAll('button').forEach(b=>{
-    b.setAttribute('aria-pressed',String(b.dataset.feeling===active));
-   });
-   apply();
-  });
+  button.addEventListener('click',()=>changeSelection(value));
   controls.append(button);
  }
  bar.append(controls,result);
