@@ -1,0 +1,17 @@
+/* Ms. Addams — Segredos nas páginas: marcas de marginalia e papel de confidência. */
+.reading-paper.real-page-turn .v5-margin-markers{position:relative;z-index:3;display:flex;justify-content:flex-end;flex-wrap:wrap;gap:5px;margin:0 0 14px}
+.reading-paper.real-page-turn .v5-margin-marker{appearance:none;background:#ddc9c6;border:1px solid #a07a84;color:#553642;padding:8px 12px;min-height:38px;cursor:pointer;font:600 11px/1.4 'DM Sans',sans-serif;letter-spacing:.04em;text-shadow:none;transition:background .25s,border-color .25s}
+.reading-paper.real-page-turn .v5-margin-marker:hover{background:#c9adad;border-color:#74495b}
+.reading-paper.real-page-turn .v5-margin-marker:focus-visible{outline:2px solid #6b4358;outline-offset:3px}
+.v5-margin-dialog{width:min(520px,calc(100% - 28px));max-height:85dvh;border:1px solid #ae8d94;padding:0;background:#eadaca;box-shadow:0 22px 100px #090510db;color:#47303c}
+.v5-margin-dialog::backdrop{background:#0d0711d9;backdrop-filter:blur(4px)}
+.v5-margin-dialog[open]{animation:v5-margin-in .45s ease-out both}
+@keyframes v5-margin-in{from{opacity:0;transform:translateY(18px) rotate(-1deg) scale(.96)}to{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+.v5-margin-sheet{position:relative;margin:12px;padding:clamp(36px,6vw,56px) clamp(20px,6vw,50px);border:1px solid #c7aaa1;text-align:center;background:linear-gradient(155deg,#f7eddd,#ead8c8)}
+.v5-margin-close{position:absolute;right:12px;top:12px;height:37px;width:37px;border:1px solid #b3969e;background:transparent;color:#704759;font:27px Georgia,serif;cursor:pointer}
+.v5-margin-close:hover{background:#e6cec9}.v5-margin-close:focus-visible{outline:2px solid #704759;outline-offset:2px}
+.v5-margin-overline{font:600 10px/1.5 'DM Sans',sans-serif;letter-spacing:.14em;color:#926978}
+.v5-margin-sheet h2{font:400 clamp(29px,5vw,40px)/1.25 'Cinzel',Georgia,serif;color:#513642;margin:22px 0}
+.v5-margin-content{white-space:pre-wrap;text-align:left;font:italic clamp(23px,3.8vw,28px)/1.5 'Cormorant Garamond',Georgia,serif;color:#654654}
+@media(max-width:570px){.reading-paper.real-page-turn .v5-margin-markers{justify-content:center}.reading-paper.real-page-turn .v5-margin-marker{font-size:10px;padding:7px 9px;min-height:35px}.v5-margin-sheet{padding:40px 19px}}
+@media(prefers-reduced-motion:reduce){.v5-margin-dialog[open]{animation:none}.reading-paper.real-page-turn .v5-margin-marker{transition:none}}
