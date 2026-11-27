@@ -106,17 +106,75 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
 .traffic-feedback.error{color:#f1afb2}
 @media(max-width:760px){.traffic-heading{align-items:flex-start;flex-direction:column}.traffic-metrics{gap:7px}.traffic-metric{padding:15px 10px}.traffic-metric span{font-size:9px;letter-spacing:.07em}.traffic-chart{gap:5px}.admin-toolbar{gap:8px}}
 @media(max-width:530px){.topbar nav .gabinete-link{padding:7px 9px}.admin-toolbar .admin-label{display:none}.traffic-panel{padding:20px 14px}.traffic-metric strong{font-size:32px}.traffic-day-label{font-size:9px}}
-</style><!-- INLINE_STYLE_END --><link rel="stylesheet" href="assets/public-v3.css?v=20261118"><link rel="stylesheet" href="assets/library-v4.css?v=20261118"><link rel="stylesheet" href="assets/atmosfera-addams.css?v=20261127-cinema1"></head>
+</style><!-- INLINE_STYLE_END --><link rel="stylesheet" href="assets/public-v3.css?v=20261118"><link rel="stylesheet" href="assets/library-v4.css?v=20261118"><link rel="stylesheet" href="assets/atmosfera-addams.css?v=20261127-cinema1"><link rel="stylesheet" href="assets/universo-addams-v5.css?v=20261127-a"></head>
 <body data-page="home">
 <header class="topbar"><a class="wordmark" href="index.html" aria-label="Ms. Addams, página inicial"><span class="wordmark-flower">✦</span> MS. ADDAMS</a><nav aria-label="Navegação principal"><a href="#biblioteca">Manuscritos</a><a href="#clube">Clube</a><a href="cartas-da-autora.html">Cartas da autora</a><a href="#autora">A autora</a><a href="#cartas">Escreva-me</a><a class="gabinete-link" href="painel/" aria-label="Entrar no Gabinete Privado">✧ Gabinete</a></nav></header>
 <main>
 <section class="hero" aria-labelledby="hero-title"><div class="hero-arch" aria-hidden="true"><div class="arch-inner"></div></div><div class="hero-grain" aria-hidden="true"></div>
 <div class="hero-content"><span class="kicker">UM DIÁRIO SEM ROSTO · DESDE 2026</span><span class="filigree" aria-hidden="true">— ✧ —</span><h1 id="hero-title">Ms. <em>Addams</em></h1><p class="hero-subhead">O que permanece nas entrelinhas</p><p class="hero-quote">“Nem toda história precisa de um rosto<br> para ser verdadeira.”</p><a class="btn btn-light" href="#biblioteca">Descubra os manuscritos <span aria-hidden="true">↗</span></a></div><div class="hero-edge" aria-hidden="true">CONFISSÕES · MEMÓRIAS · SILÊNCIOS</div></section>
+<section class="v5-feeling-entrance" id="sua-historia" aria-labelledby="v5-feeling-title">
+ <div class="shell v5-entrance-inner"><span class="kicker">✧ UM CONVITE ÀS ENTRELINHAS</span>
+ <h2 id="v5-feeling-title">O que trouxe você <em>até aqui?</em></h2>
+ <p>Às vezes procuramos uma história. Outras vezes, uma história parece estar à nossa espera.</p>
+ <div class="v5-entrance-choices" role="group" aria-label="Escolha um sentimento">
+ <button type="button" data-enter-feeling="amor">♡ Amor</button>
+ <button type="button" data-enter-feeling="amizade">✧ Amizade</button>
+ <button type="button" data-enter-feeling="desilusoes">⌁ Decepções</button>
+ <button type="button" data-enter-feeling="recomecos">↟ Recomeços</button>
+ <button type="button" data-enter-feeling="autoconhecimento">✦ Autoconhecimento</button>
+ </div>
+ <p class="v5-feeling-feedback" id="v5-feeling-feedback" aria-live="polite">Escolha uma palavra e descubra os manuscritos que conversam com ela.</p>
+ </div></section>
+<section class="v5-secret-cabinet" id="gabinete-secreto" aria-labelledby="v5-cabinet-title">
+ <div class="shell v5-cabinet-layout">
+  <div class="v5-cabinet-copy"><span class="kicker">✧ UM LUGAR ENTRE O REAL E O ESCRITO</span>
+   <h2 id="v5-cabinet-title">O Gabinete <em>Secreto</em></h2>
+   <p>Aqui, nem tudo está à vista. Cada objeto guarda uma direção, uma pergunta ou uma história.</p>
+   <p class="v5-cabinet-invite">Toque em um objeto. A escolha é sua.</p>
+   <p class="v5-cabinet-status" id="v5-cabinet-status" aria-live="polite">Cinco pequenos mistérios aguardam sua curiosidade.</p>
+  </div>
+  <div class="v5-desk-scene" role="group" aria-label="Objetos interativos do Gabinete Secreto">
+   <div class="v5-desk-light" aria-hidden="true"></div>
+   <div class="v5-desk-surface" aria-hidden="true"></div>
+   <button type="button" class="v5-desk-object v5-obj-key" data-cabinet-object="chave" aria-label="Investigar a chave do cofre"><span aria-hidden="true">⚿</span><small>A chave</small></button>
+   <button type="button" class="v5-desk-object v5-obj-rose" data-cabinet-object="rosa" aria-label="Investigar a rosa dos sentimentos"><span aria-hidden="true">❦</span><small>A rosa</small></button>
+   <button type="button" class="v5-desk-object v5-obj-quill" data-cabinet-object="pena" aria-label="Investigar a pena dos manuscritos"><span aria-hidden="true">✒</span><small>A pena</small></button>
+   <button type="button" class="v5-desk-object v5-obj-clock" data-cabinet-object="relogio" aria-label="Investigar o relógio das desventuras"><span aria-hidden="true">◷</span><small>O relógio</small></button>
+   <button type="button" class="v5-desk-object v5-obj-portrait" data-cabinet-object="retrato" aria-label="Revelar o retrato misterioso da personagem Ms. Addams"><span class="v5-portrait-art" aria-hidden="true"><i class="v5-portrait-hair"></i><i class="v5-portrait-face"></i><i class="v5-portrait-shoulders"></i></span><small>O retrato</small></button>
+  </div>
+ </div>
+</section>
+<dialog class="v5-cabinet-dialog" id="v5-cabinet-dialog" aria-labelledby="v5-cabinet-dialog-title">
+ <div class="v5-cabinet-dialog-paper"><button type="button" class="v5-dialog-close" id="v5-dialog-close" aria-label="Fechar descoberta">×</button>
+ <span class="v5-dialog-overline">UMA DESCOBERTA DO GABINETE</span><h2 id="v5-cabinet-dialog-title">Uma descoberta</h2>
+ <p id="v5-cabinet-dialog-copy"></p><a id="v5-cabinet-dialog-link" href="#biblioteca">Descobrir →</a>
+ </div>
+</dialog>
 <section class="section library-section" id="biblioteca"><div class="shell"><div class="section-heading"><span class="kicker">VOLUME I — HISTÓRIAS GUARDADAS</span><h2>Biblioteca dos <em>Manuscritos</em></h2><p>Algumas histórias foram feitas para serem contadas. Outras, para serem descobertas.</p></div><div id="library-favorites-toolbar" class="library-favorites-toolbar hidden" role="group" aria-label="Meus favoritos">
 <span class="library-favorites-caption">✧ SEU PEQUENO ARQUIVO PARTICULAR <span id="library-favorites-count">0 favorito(s)</span></span>
 <button id="only-favorites" class="library-favorites-button" type="button" aria-pressed="false">♡ Meus favoritos</button>
 <span class="library-favorites-private">Guardados apenas neste navegador.</span><a class="v4-library-archive" href="meus-trechos.html">♡ Meus trechos guardados ↗</a></div>
 <div id="chapters" class="chapters-grid" aria-live="polite"><article class="chapter-card"><div class="chapter-count">01</div><div class="chapter-eyebrow">TRECHO DE APRESENTAÇÃO</div><h3>Desventura em série</h3><p>Ultimamente, a vida tem se dedicado a me apresentar uma sucessão de desventuras.</p><a href="capitulo.html?slug=capitulo-1-desventura-em-serie">Ler manuscrito ↗</a></article></div></div></section>
+<section class="v5-archive-section" id="arquivo" aria-labelledby="v5-archive-title">
+ <div class="shell"><div class="section-heading"><span class="kicker">✧ MAPA DAS DESVENTURAS</span>
+ <h2 id="v5-archive-title">O Arquivo das <em>Desventuras</em></h2>
+ <p>Uma história leva à outra. Siga a ordem em que os manuscritos foram surgindo.</p></div>
+ <div class="v5-archive-timeline" id="v5-archive-timeline" aria-live="polite"><p class="v5-archive-empty">Abrindo os registros do arquivo…</p></div>
+ </div></section>
+<section class="v5-vault-section" id="cofre" aria-labelledby="v5-vault-title">
+ <div class="shell"><div class="v5-vault-heading"><span class="kicker">✧ CORRESPONDÊNCIAS QUE NEM SEMPRE SE MOSTRAM</span>
+ <h2 id="v5-vault-title">O Cofre das <em>Entrelinhas</em></h2>
+ <p>Pequenos pensamentos, confidências e cartas guardadas. Apenas as correspondências liberadas pela autora podem ser abertas.</p></div>
+ <div class="v5-vault-grid" id="v5-vault-grid" aria-live="polite"><p class="v5-vault-empty">Conferindo os selos do cofre…</p></div>
+ </div></section>
+<dialog class="v5-vault-dialog" id="v5-vault-dialog" aria-labelledby="v5-vault-dialog-title">
+ <div class="v5-vault-paper"><button type="button" class="v5-dialog-close" id="v5-vault-dialog-close" aria-label="Fechar carta do cofre">×</button>
+ <span class="v5-vault-overline">✧ UMA CARTA GUARDADA NAS ENTRELINHAS</span>
+ <h2 id="v5-vault-dialog-title">Uma carta reservada</h2>
+ <div class="v5-vault-letter" id="v5-vault-dialog-body"></div>
+ <p class="v5-vault-signature">Com carinho, Ms. Addams</p>
+ </div>
+</dialog>
 <section class="section club-section" id="clube" aria-labelledby="club-title"><div class="shell club-layout">
 <div class="club-intro"><span class="kicker">CÍRCULO RESERVADO DE LEITORES</span><span class="club-ornament" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</span>
 <h2 id="club-title">O Clube das <em>Entrelinhas</em></h2>
@@ -143,4 +201,4 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
 <div id="turnstile-field"></div><label class="consent"><input id="privacy-ok" type="checkbox" required><span>Li a <a href="privacidade.html">política de privacidade</a> e autorizo o uso deste e-mail somente para eventual resposta à minha carta.</span></label>
 <button class="btn btn-dark" type="submit" id="letter-submit">Selar e enviar a carta <span aria-hidden="true">↗</span></button><p class="form-feedback" id="letter-feedback" aria-live="polite"></p></form></div></div></section>
 </main><footer class="footer"><span class="footer-ornament">✦</span><a href="index.html" class="footer-logo">MS. ADDAMS</a><p>Histórias sem rosto, palavras com identidade.</p><div class="footer-line"></div><p class="copyright">© <span class="copyright-year">2026</span> Ms. Addams. Todos os direitos reservados.</p><p class="copyright-detail">Proibida a reprodução ou utilização dos textos sem autorização da autora.</p><a class="footer-legal" href="privacidade.html">Privacidade &amp; correspondência</a><a class="footer-legal gabinete-footer-link" href="painel/">✧ Acesso da autora</a></footer>
-<script defer src="assets/public-v3.js?v=20261118"></script><script defer src="assets/library-v4.js?v=20261118-classificacao1"></script><script defer src="assets/atmosfera-addams.js?v=20261127-cinema1"></script></body></html>
+<script defer src="assets/public-v3.js?v=20261118"></script><script defer src="assets/library-v4.js?v=20261118-classificacao1"></script><script defer src="assets/atmosfera-addams.js?v=20261127-cinema1"></script><script defer src="assets/universo-addams-v5.js?v=20261127-a"></script></body></html>
