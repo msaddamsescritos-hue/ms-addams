@@ -89,3 +89,14 @@
 @media(max-width:900px){.v5-cabinet-layout{grid-template-columns:1fr;max-width:690px}.v5-cabinet-copy{text-align:center}.v5-desk-scene{height:400px}}
 @media(max-width:530px){.v5-desk-scene{height:355px}.v5-obj-key{left:5%}.v5-obj-key>span,.v5-obj-rose>span,.v5-obj-quill>span,.v5-obj-clock>span{font-size:56px}.v5-obj-quill{right:5%}.v5-obj-clock{left:8%;top:9%}.v5-obj-portrait{right:7%;top:5%;height:180px;width:130px}.v5-portrait-art{width:105px;height:135px}.v5-archive-item{margin-left:48px;padding:19px}.v5-archive-timeline:before{left:13px}.v5-archive-item:before{left:-49px}.v5-vault-grid{grid-template-columns:1fr}.v5-feeling-entrance{padding:56px 0}.v5-entrance-choices button{font-size:11px;min-height:42px;padding:10px 12px}}
 @media(prefers-reduced-motion:reduce){.v5-desk-light,.v5-obj-rose>span{animation:none!important}.v5-desk-object,.v5-vault-card,.v5-entrance-choices button{transition:none!important}.v5-vault-card:hover,.v5-entrance-choices button:hover{transform:none}.v5-cabinet-dialog[open],.v5-vault-dialog[open]{animation:none!important}}
+
+/* Presença simbólica de Ms. Addams: retrato de sombra, não retrato real da autora. */
+.about-visual{isolation:isolate;overflow:hidden}
+.about-visual .v5-author-window{position:absolute;top:12%;right:15%;width:173px;height:298px;border-radius:48% 48% 4px 4px;background:radial-gradient(ellipse at 56% 28%,#ae748122,#44303c 56%,#211b2b 95%);border:3px double #c3a2a06b;box-shadow:inset 0 0 35px #0b0614b0,0 0 45px #a9727821;overflow:hidden;pointer-events:none;animation:v5-portrait-breathe 10s ease-in-out infinite alternate}
+.about-visual .v5-author-figure-hair{position:absolute;left:48px;top:47px;width:82px;height:185px;background:#18131f;border-radius:58% 49% 37% 33%;transform:rotate(6deg);box-shadow:16px 2px 19px #0906108f}
+.about-visual .v5-author-figure-face{position:absolute;left:74px;top:69px;width:49px;height:85px;background:linear-gradient(125deg,#ce9e9a,#77545d 65%,#30222f);clip-path:polygon(12% 0,88% 8%,100% 42%,78% 58%,92% 70%,54% 100%,15% 90%,0 46%);transform:rotate(5deg)}
+.about-visual .v5-author-figure-cloak{position:absolute;left:8px;bottom:-39px;width:185px;height:143px;background:linear-gradient(135deg,#261a2a,#090911);border-radius:50% 48% 0 0}
+.about-visual .letter-shape{z-index:2;transform:translate(-17%,28%) rotate(-11deg);width:58%}
+@keyframes v5-portrait-breathe{from{box-shadow:inset 0 0 35px #0b0614b0,0 0 28px #a972781a}to{box-shadow:inset 0 0 45px #0b0614c0,0 0 52px #d9a8a136}}
+@media(max-width:650px){.about-visual .v5-author-window{right:14%;top:10%;height:270px;width:155px}.about-visual .letter-shape{transform:translate(-14%,20%) rotate(-11deg)}}
+@media(prefers-reduced-motion:reduce){.about-visual .v5-author-window{animation:none!important}}
