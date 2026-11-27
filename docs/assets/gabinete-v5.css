@@ -1,0 +1,23 @@
+/* Ms. Addams | Gabinete V5: correspondências secretas e anotações nas margens */
+.dashboard-tabs{flex-wrap:wrap;gap:8px 26px}
+.v5-admin-workspace{display:grid;grid-template-columns:minmax(280px,1.02fr) minmax(265px,.98fr);gap:24px;align-items:start;margin:22px 0 42px}
+.v5-admin-form{border:1px solid #8a6b78;padding:clamp(18px,2.8vw,29px);background:linear-gradient(145deg,#352735,#291f2c)}
+.v5-admin-form>.admin-field{display:block;margin:0 0 19px}
+.v5-admin-form .admin-field input,.v5-admin-form .admin-field select,
+.v5-admin-form .admin-field textarea{width:100%;max-width:100%;background:#1c1720;color:#f6e9e0;border:1px solid #967785;margin-top:8px;padding:12px 13px;border-radius:0;font:16px/1.4 'DM Sans',sans-serif;min-height:45px}
+.v5-admin-form .admin-field textarea{font:20px/1.5 'Cormorant Garamond',Georgia,serif;resize:vertical}
+.v5-admin-form .admin-field input:focus-visible,
+.v5-admin-form .admin-field textarea:focus-visible,
+.v5-admin-form .admin-field select:focus-visible{outline:2px solid #d4a9b7;outline-offset:2px}
+.v5-admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+.v5-admin-items{padding:18px 15px;background:#29202b;border:1px solid #765a67;max-height:780px;overflow-y:auto}
+.v5-admin-items>h3{font:400 30px/1.25 'Cormorant Garamond',Georgia,serif;color:#e8cfda;margin:0 0 14px}
+.v5-admin-item{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:14px;padding:16px 4px;border-bottom:1px solid #654e5c}
+.v5-admin-item-copy{flex:1 1 190px;min-width:0}
+.v5-admin-item-copy h4{font:500 20px/1.4 'Cormorant Garamond',Georgia,serif;color:#f3e3db;margin:0 0 4px}
+.v5-admin-item-copy p{font:12px/1.6 'DM Sans',sans-serif;color:#c7b2bd;margin:0}
+.v5-admin-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.v5-admin-actions .outline-btn{font:11px 'DM Sans',sans-serif;padding:10px;min-height:38px}
+.v5-admin-empty{font:italic 20px/1.5 'Cormorant Garamond',Georgia,serif;color:#c9aebb}
+@media(max-width:950px){.v5-admin-workspace{grid-template-columns:1fr}.v5-admin-items{max-height:none}}
+@media(max-width:540px){.v5-admin-cols{grid-template-columns:1fr}.v5-admin-form{padding:18px}.v5-admin-actions{width:100%}}
