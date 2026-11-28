@@ -1,5 +1,5 @@
 -- MS. ADDAMS | Universo Literário 6.0
--- Executar uma vez depois da Biblioteca V5 (pode executar novamente).
+-- Executar após o schema base e agendamento-capitulos.sql (pode executar novamente).
 -- Não altera nem remove capítulos, cartas, estatísticas ou qualquer tabela anterior.
 begin;
 
@@ -145,9 +145,13 @@ revoke all on function public.addams_mural_vote_v6(uuid,uuid,smallint) from publ
 grant execute on function public.addams_mural_totals_v6(uuid) to anon,authenticated;
 grant execute on function public.addams_mural_vote_v6(uuid,uuid,smallint) to anon,authenticated;
 
+create or replace function public.addams_v6_touch_updated_at()
+returns trigger language plpgsql set search_path = '' as $
+begin new.updated_at=now();return new;end $;
+
 drop trigger if exists addams_experiences_v6_touch on public.addams_experiences_v6;
 create trigger addams_experiences_v6_touch
 before update on public.addams_experiences_v6
-for each row execute function public.addams_v5_touch_updated_at();
+for each row execute function public.addams_v6_touch_updated_at();
 
 commit;
