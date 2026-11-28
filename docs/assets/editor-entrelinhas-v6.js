@@ -7,16 +7,17 @@ const $=id=>document.getElementById(id),cfg=window.ADDAMS_CONFIG||{};
 if(!$('v6-exp-form')||!window.supabase||!cfg.supabaseUrl||!cfg.supabasePublishableKey)return;
 const db=window.supabase.createClient(cfg.supabaseUrl,cfg.supabasePublishableKey);
 const el=(tag,cls,content)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(content!==undefined)n.textContent=String(content);return n};
-const typeNames={mirror:'Espelho das Entrelinhas',drawer:'Gaveta das Palavras Perdidas',aside:'O Outro Lado da História',doors:'Portas do Próximo Capítulo',mural:'Mural dos Ecos'};
+const typeNames={mirror:'Espelho das Entrelinhas',drawer:'Gaveta das Palavras Perdidas',aside:'O Outro Lado da História',doors:'Portas do Próximo Capítulo',mural:'Mural dos Ecos',welcome:'Carta para Quem Voltou'};
 const explanations={
  mirror:'O leitor escolhe uma resposta e encontra a reflexão correspondente. Esta pergunta aparece dentro de um capítulo.',
  drawer:'O leitor escolhe uma palavra e abre o bilhete correspondente. A gaveta fica no Gabinete Secreto da página inicial.',
  aside:'Um bilhete extra fica escondido na margem de uma página. Use apenas uma opção, com o texto a revelar.',
  doors:'Mostre caminhos diferentes ao final do capítulo. Cada porta pode indicar um capítulo publicado ou escolher uma sugestão automaticamente.',
- mural:'Escolha trechos que os leitores poderão votar anonimamente ao final do capítulo. A contagem pública depende da migração V6.'
+ mural:'Escolha trechos que os leitores poderão votar anonimamente ao final do capítulo. A contagem pública depende da migração V6.',
+ welcome:'Personalize a mensagem mostrada discretamente aos visitantes que retornam após algumas horas. O texto não é exibido na primeira visita.'
 };
-const maxOptions={mirror:4,drawer:6,aside:1,doors:3,mural:3};
-const minOptions={mirror:2,drawer:2,aside:1,doors:2,mural:2};
+const maxOptions={mirror:4,drawer:6,aside:1,doors:3,mural:3,welcome:0};
+const minOptions={mirror:2,drawer:2,aside:1,doors:2,mural:2,welcome:0};
 const examples={
  mirror:[
   {label:'Quero compreender melhor.',response:'Há respostas que chegam tarde demais; ainda assim, aprender a escutar a própria história pode transformar nossa maneira de seguir.'},
@@ -31,12 +32,13 @@ const examples={
  ],
  aside:[{label:'Revelação',response:''}],
  doors:[{label:'O que ainda dói',target_slug:''},{label:'O que preciso compreender',target_slug:''},{label:'O que quero deixar para trás',target_slug:''}],
- mural:[{label:''},{label:''},{label:''}]
+ mural:[{label:''},{label:''},{label:''}],
+ welcome:[]
 };
 const labels={
  mirror:['Escolha do leitor','Reflexão revelada'],drawer:['Palavra da gaveta','Bilhete revelado'],
  aside:['Marcador na margem','Confidência revelada'],doors:['Título da porta','Manuscrito de destino'],
- mural:['Trecho para votação','']
+ mural:['Trecho para votação',''],welcome:['','']
 };
 let chapters=[],items=[],editingVotes=0;
 function status(message,bad=false){
@@ -106,7 +108,7 @@ function renumber(){
 }
 function updateAddButton(){
  const kind=$('v6-exp-kind').value;
- $('v6-add-choice').hidden=kind==='aside';
+ $('v6-add-choice').hidden=['aside','welcome'].includes(kind);
  $('v6-add-choice').disabled=$('v6-exp-entries').children.length>=maxOptions[kind];
 }
 function drawEntries(entries){
@@ -127,12 +129,15 @@ function gather(){
 }
 function setKind(kind,resetChoices=true){
  const chapterPicker=$('v6-exp-chapter');
- chapterPicker.disabled=kind==='drawer';
- chapterPicker.required=!['drawer','doors'].includes(kind);
- if(kind==='drawer')chapterPicker.value='';
+ chapterPicker.disabled=['drawer','welcome'].includes(kind);
+ chapterPicker.required=!['drawer','doors','welcome'].includes(kind);
+ if(['drawer','welcome'].includes(kind))chapterPicker.value='';
  document.querySelector('.v6-position-control').hidden=!['mirror','aside'].includes(kind);
+ document.querySelector('.v6-answers-title').hidden=kind==='welcome';
+ $('v6-exp-entries').hidden=kind==='welcome';
  $('v6-exp-kind-help').textContent=explanations[kind];
  $('v6-answers-heading').textContent=kind==='mural'?'Trechos do mural':kind==='doors'?'Portas e destinos':'Escolhas e reflexões';
+ $('v6-exp-choice-help').hidden=kind==='welcome';
  $('v6-exp-choice-help').textContent=kind==='mural'
    ?'Insira de 2 a 3 trechos curtos de um manuscrito. A autora deve verificar a citação exata.'
    :kind==='doors'?'De 2 a 3 portas. Você pode vincular um capítulo ou usar uma sugestão automática.'
@@ -173,7 +178,7 @@ function editItem(entry){
 function statusChip(item){
  const state=item.published?'Publicado':'Rascunho privado';
  const ch=chapters.find(c=>c.slug===item.chapter_slug);
- return typeNames[item.kind]+' · '+(ch?'Capítulo '+ch.number:item.kind==='drawer'?'Página inicial':'Todas as leituras')+' · '+state;
+ return typeNames[item.kind]+' · '+(ch?'Capítulo '+ch.number:['drawer','welcome'].includes(item.kind)?'Página inicial':'Todas as leituras')+' · '+state;
 }
 function drawList(){
  const root=$('v6-exp-list');root.replaceChildren();
@@ -238,7 +243,7 @@ $('v6-exp-form').addEventListener('submit',async event=>{
  if(kind!=='drawer'&&kind!=='doors'&&!chapter_slug){
    status('Selecione o manuscrito para esta experiência.',true);return;
  }
- if(kind==='drawer'&&chapter_slug){status('A Gaveta pertence à página inicial.',true);return;}
+ if(['drawer','welcome'].includes(kind)&&chapter_slug){status('Esta experiência pertence à página inicial.',true);return;}
  const entries=gather();
  if(entries.length<minOptions[kind]||entries.length>maxOptions[kind]){
    status('Quantidade de opções inválida para este tipo de experiência.',true);return;
@@ -256,7 +261,7 @@ $('v6-exp-form').addEventListener('submit',async event=>{
   'Ao alterar um mural já votado, os votos antigos permanecerão nas posições de escolha. Deseja continuar?'))return;
  if(published&&!window.confirm('Publicar esta experiência para os leitores? Ela ficará visível imediatamente nos locais indicados.'))return;
  const payload={
-   kind,chapter_slug:kind==='drawer'?null:chapter_slug,
+   kind,chapter_slug:['drawer','welcome'].includes(kind)?null:chapter_slug,
    title:$('v6-exp-title').value.trim(),
    prompt:$('v6-exp-prompt').value.trim(),
    position_pct:Number($('v6-exp-position').value)||50,
