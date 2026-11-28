@@ -25,7 +25,7 @@ Na página inicial, dentro do **Gabinete Secreto**, a Gaveta oferece quatro pala
 
 ### 3. O Outro Lado da História
 
-No Gabinete, crie uma experiência **O Outro Lado da História**, selecione o capítulo, escreva a confidência e publique. Surge um marcador no ponto indicado do manuscrito. Ao tocá-lo, aparece a nota, mantendo o capítulo original intacto. Nenhuma confidência autobiográfica foi inventada ou publicada por padrão.
+No Gabinete, crie uma experiência **O Outro Lado da História**, selecione o capítulo, escreva a confidência e publique. Surge um marcador no ponto indicado do manuscrito. Ao tocá-lo, aparece a nota, mantendo o capítulo original intacto. Enquanto você ainda não publicar uma nota própria, o site oferece uma breve **reflexão editorial de exemplo**, inspirada apenas no tema do título. Essa demonstração não se apresenta como fato autobiográfico da autora; é substituída quando você publicar sua própria anotação.
 
 ### 4. Uma Carta para Quem Voltou
 
