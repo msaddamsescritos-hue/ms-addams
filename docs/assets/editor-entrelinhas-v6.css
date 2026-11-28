@@ -1,0 +1,35 @@
+/* Ms. Addams | Gabinete V6 — editor das experiências interativas */
+.v6-admin-workspace{display:grid;grid-template-columns:minmax(325px,1.07fr) minmax(280px,.93fr);gap:24px;align-items:start;margin:25px 0 50px}
+.v6-admin-editor{border:1px solid #886c79;background:linear-gradient(150deg,#382937,#261d2b);padding:clamp(18px,3vw,29px)}
+.v6-admin-cols{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.v6-admin-editor>.admin-field,.v6-admin-cols>.admin-field{display:block;margin:0 0 17px}
+.v6-admin-editor .admin-field input,.v6-admin-editor .admin-field select,.v6-admin-editor .admin-field textarea{
+ display:block;width:100%;min-width:0;min-height:44px;max-width:100%;margin-top:8px;padding:11px 13px;
+ border:1px solid #957587;border-radius:0;background:#1d1720;color:#f2e3e2;font:15px/1.5 'DM Sans',sans-serif}
+.v6-admin-editor .admin-field textarea{font:20px/1.45 'Cormorant Garamond',Georgia,serif;resize:vertical}
+.v6-admin-editor .admin-field select:disabled{opacity:.55}
+.v6-admin-editor .admin-field input:focus-visible,.v6-admin-editor .admin-field select:focus-visible,
+.v6-admin-editor .admin-field textarea:focus-visible{outline:2px solid #dcb4be;outline-offset:2px}
+.v6-admin-editor .v6-position-control{margin-top:10px}
+.v6-admin-editor [hidden]{display:none!important}
+.v6-admin-helper,.v6-admin-note{font:12px/1.7 'DM Sans',sans-serif;color:#d1b7c4;margin:9px 0 18px}
+.v6-answers-title{display:flex;align-items:center;justify-content:space-between;gap:13px;margin:22px 0 15px;border-top:1px solid #7e6073;padding-top:21px}
+.v6-answers-title h3{font:400 27px/1.2 'Cormorant Garamond',Georgia,serif;color:#f3dddc;margin:0}
+.v6-answers-title .outline-btn{min-height:39px;white-space:nowrap}
+.v6-exp-entries{display:flex;flex-direction:column;gap:14px}
+.v6-exp-entry{padding:16px;border:1px solid #806371;background:#312432}
+.v6-exp-entry-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.v6-exp-entry-title strong{font:600 11px/1.4 'DM Sans',sans-serif;color:#e7c5d1;text-transform:uppercase;letter-spacing:.11em}
+.v6-exp-entry-title .outline-btn{font-size:11px;padding:7px 10px}
+.v6-exp-entry>.admin-field{display:block;margin:0 0 14px}
+.v6-exp-entry>.admin-field:last-child{margin-bottom:0}
+.v6-admin-preview-area{padding:23px;background:#2b222e;border:1px solid #715768;max-height:900px;overflow-y:auto}
+.v6-admin-preview-area>h3{font:400 31px/1.2 'Cormorant Garamond',Georgia,serif;color:#e9cfd8;margin:0 0 19px}
+.v6-admin-item{border-bottom:1px solid #674e5d;padding:17px 2px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v6-admin-item h4{font:400 23px/1.25 'Cormorant Garamond',Georgia,serif;color:#f3e0da;margin:0 0 7px}
+.v6-admin-item p{font:11px/1.6 'DM Sans',sans-serif;color:#cbb3be;margin:0}
+.v6-admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.v6-admin-actions .outline-btn{min-height:38px;font:11px 'DM Sans',sans-serif;padding:9px 11px}
+.v6-admin-empty{font:italic 22px/1.45 'Cormorant Garamond',Georgia,serif;color:#d8baca}
+@media(max-width:990px){.v6-admin-workspace{grid-template-columns:1fr}.v6-admin-preview-area{max-height:none}}
+@media(max-width:570px){.v6-admin-cols{grid-template-columns:1fr}.v6-admin-editor{padding:16px}.v6-answers-title{align-items:flex-start;flex-direction:column}}
