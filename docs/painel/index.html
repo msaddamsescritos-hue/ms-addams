@@ -118,7 +118,7 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
 .traffic-feedback.error{color:#f1afb2}
 @media(max-width:760px){.traffic-heading{align-items:flex-start;flex-direction:column}.traffic-metrics{gap:7px}.traffic-metric{padding:15px 10px}.traffic-metric span{font-size:9px;letter-spacing:.07em}.traffic-chart{gap:5px}.admin-toolbar{gap:8px}}
 @media(max-width:530px){.topbar nav .gabinete-link{padding:7px 9px}.admin-toolbar .admin-label{display:none}.traffic-panel{padding:20px 14px}.traffic-metric strong{font-size:32px}.traffic-day-label{font-size:9px}}
-</style><!-- INLINE_STYLE_END --><link rel="stylesheet" href="../assets/novos-recursos.css?v=20261118"><link rel="stylesheet" href="../assets/gabinete-v3.css?v=20261118-total2"><link rel="stylesheet" href="../assets/gabinete-v4.css?v=20261118-radar2"><link rel="stylesheet" href="../assets/gabinete-v5.css?v=20261127-a"></head><body class="admin-body"><header class="topbar admin-topbar"><a class="wordmark" href="../index.html">✦ MS. ADDAMS</a><div class="admin-toolbar"><a href="../index.html" class="admin-back-link" title="Voltar à página pública">← Ver o site</a><span class="admin-label">GABINETE PRIVADO</span></div></header><main class="admin-main"><section class="login-layout" id="login-layout"><aside class="login-intro" aria-label="Identidade do gabinete"><div><div class="login-stamp">MA</div><h2>O arquivo das<br><em>entrelinhas</em></h2><p>“Há histórias que só se revelam no silêncio.”</p></div><div class="login-micro">Correspondência reservada · 2026</div></aside><section class="login-panel" id="login-panel"><span class="kicker">ACESSO RESERVADO À AUTORA</span><h1>O gabinete <em>privado</em></h1><p>Entre para organizar os manuscritos e responder às correspondências. Este espaço não aparece no menu público.</p><form id="login-form"><label class="admin-field">E-mail administrativo<input name="email" type="email" autocomplete="username" required></label><label class="admin-field">Senha<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button type="submit" class="btn btn-light">Entrar no gabinete →</button></form><p class="form-feedback" id="login-feedback" aria-live="polite"></p><p class="small-note">É necessário ativar o banco de dados e criar sua conta autorizada. O cadastro público está desativado.</p></section></section>
+</style><!-- INLINE_STYLE_END --><link rel="stylesheet" href="../assets/novos-recursos.css?v=20261118"><link rel="stylesheet" href="../assets/gabinete-v3.css?v=20261118-total2"><link rel="stylesheet" href="../assets/gabinete-v4.css?v=20261118-radar2"><link rel="stylesheet" href="../assets/gabinete-v5.css?v=20261127-a"><link rel="stylesheet" href="../assets/editor-entrelinhas-v6.css?v=20261128-v6a"></head><body class="admin-body"><header class="topbar admin-topbar"><a class="wordmark" href="../index.html">✦ MS. ADDAMS</a><div class="admin-toolbar"><a href="../index.html" class="admin-back-link" title="Voltar à página pública">← Ver o site</a><span class="admin-label">GABINETE PRIVADO</span></div></header><main class="admin-main"><section class="login-layout" id="login-layout"><aside class="login-intro" aria-label="Identidade do gabinete"><div><div class="login-stamp">MA</div><h2>O arquivo das<br><em>entrelinhas</em></h2><p>“Há histórias que só se revelam no silêncio.”</p></div><div class="login-micro">Correspondência reservada · 2026</div></aside><section class="login-panel" id="login-panel"><span class="kicker">ACESSO RESERVADO À AUTORA</span><h1>O gabinete <em>privado</em></h1><p>Entre para organizar os manuscritos e responder às correspondências. Este espaço não aparece no menu público.</p><form id="login-form"><label class="admin-field">E-mail administrativo<input name="email" type="email" autocomplete="username" required></label><label class="admin-field">Senha<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button type="submit" class="btn btn-light">Entrar no gabinete →</button></form><p class="form-feedback" id="login-feedback" aria-live="polite"></p><p class="small-note">É necessário ativar o banco de dados e criar sua conta autorizada. O cadastro público está desativado.</p></section></section>
 <section id="dashboard" class="dashboard hidden" aria-label="Painel administrativo"><div class="dashboard-header"><div><span class="dashboard-eyebrow"><span class="dashboard-ornament">✧</span><span class="kicker">BEM-VINDA AO SEU ESPAÇO DE ESCRITA</span></span><h1>Gabinete de <em>Ms. Addams</em></h1><p>Seus manuscritos, seus rascunhos, suas cartas.</p></div><button id="logout" class="outline-btn" type="button">Encerrar sessão</button></div>
 <div class="metric-row"><div class="metric"><span>Publicados</span><strong id="count-published">—</strong></div><div class="metric"><span>Rascunhos</span><strong id="count-draft">—</strong></div><div class="metric"><span>Cartas não respondidas</span><strong id="count-letters">—</strong></div></div>
 <section class="traffic-panel" aria-labelledby="traffic-title">
@@ -132,7 +132,7 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
 <button class="tab" type="button" id="tab-studio" role="tab" aria-selected="false" data-tab="studio">Estúdio Instagram</button>
 <button class="tab" type="button" id="tab-insights" role="tab" aria-selected="false" data-tab="insights">Indicadores</button>
 <button class="tab" type="button" id="tab-vault" role="tab" aria-selected="false" data-tab="vault">Cofre</button>
-<button class="tab" type="button" id="tab-marginalia" role="tab" aria-selected="false" data-tab="marginalia">Segredos marginais</button></div>
+<button class="tab" type="button" id="tab-marginalia" role="tab" aria-selected="false" data-tab="marginalia">Segredos marginais</button><button class="tab" type="button" id="tab-experiences" role="tab" aria-selected="false" data-tab="experiences">Experiências</button></div>
 <div class="panel-section" id="section-manuscripts" role="tabpanel" aria-labelledby="tab-manuscripts"><div class="panel-title"><div><h2>Meus manuscritos</h2><p>Publicar um capítulo torna o texto visível na biblioteca imediatamente.</p></div><button type="button" class="btn btn-dark" id="new-chapter">+ Novo capítulo</button></div><div class="v4-category-admin"><button type="button" class="outline-btn" id="classify-existing-chapters">✧ Classificar capítulos existentes</button><p id="classify-existing-feedback" class="small-note" role="status" aria-live="polite">Os capítulos antigos podem ser classificados sem alterar seus textos.</p></div><div id="manuscript-list" class="admin-list"></div>
 <div id="editor-block" class="editor-block hidden"><div class="editor-header"><h3 id="editor-title">Novo capítulo</h3><button type="button" class="outline-btn" id="close-editor">Fechar</button></div><form id="chapter-form"><input type="hidden" id="chapter-id"><div class="two-cols"><label class="admin-field">Número do capítulo<input id="chapter-number" type="number" min="1" max="9999" required></label><label class="admin-field">Identificador da URL (automático)<input id="chapter-slug" maxlength="140" placeholder="capitulo-1-desventura-em-serie" readonly></label></div><label class="admin-field">Título<input id="chapter-title" maxlength="180" placeholder="Desventura em série" required></label><label class="admin-field">Frase de abertura<input id="chapter-epigraph" maxlength="1000" placeholder="Uma frase para introduzir o manuscrito..."></label><label class="admin-field">Texto do capítulo<textarea id="chapter-body" rows="16" maxlength="100000" placeholder="Escreva aqui. Separe parágrafos com uma linha em branco." required></textarea></label><p id="manuscript-word-count" class="editor-word-count" aria-live="polite">0 palavras</p>
 <fieldset class="v3-panel"><legend>✧ APRESENTAÇÃO DO MANUSCRITO</legend>
@@ -206,6 +206,52 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
  <div class="v5-admin-items"><h3>Segredos já escritos</h3><div id="v5-margin-list" aria-live="polite"></div></div>
  </div>
 </div>
+<div class="panel-section hidden" id="section-experiences" role="tabpanel" aria-labelledby="tab-experiences">
+ <div class="panel-title"><div><h2>Experiências <em>nas Entrelinhas</em></h2>
+ <p>Crie perguntas interativas, gavetas, segredos, portas de leitura e murais de frases. Salve como rascunho e publique quando estiver pronto.</p></div>
+ <button class="outline-btn" id="v6-refresh" type="button">↻ Atualizar</button></div>
+ <div class="v6-admin-workspace">
+  <form id="v6-exp-form" class="v6-admin-editor">
+   <input id="v6-exp-id" type="hidden">
+   <div class="v6-admin-cols">
+    <label class="admin-field" for="v6-exp-kind">Experiência
+     <select id="v6-exp-kind" required>
+      <option value="mirror">Espelho das Entrelinhas</option>
+      <option value="drawer">Gaveta das Palavras Perdidas</option>
+      <option value="aside">O Outro Lado da História</option>
+      <option value="doors">Portas do Próximo Capítulo</option>
+      <option value="mural">Mural dos Ecos</option>
+     </select></label>
+    <label class="admin-field" for="v6-exp-chapter">Manuscrito
+     <select id="v6-exp-chapter"><option value="">Selecione um capítulo</option></select></label>
+   </div>
+   <p class="v6-admin-helper" id="v6-exp-kind-help">No Espelho, o leitor escolhe uma resposta e recebe uma reflexão escrita por você.</p>
+   <label class="admin-field" for="v6-exp-title">Título ou chamada
+    <input id="v6-exp-title" maxlength="140" required placeholder="Uma pergunta entre as linhas"></label>
+   <label class="admin-field" for="v6-exp-prompt">Pergunta, convite ou introdução
+    <textarea id="v6-exp-prompt" rows="3" maxlength="650" placeholder="O que o leitor verá antes de escolher?"></textarea></label>
+   <label class="admin-field v6-position-control" for="v6-exp-position">Onde aparece no capítulo?
+    <select id="v6-exp-position">
+     <option value="25">Perto do início — 25%</option>
+     <option value="50" selected>Na metade — 50%</option>
+     <option value="75">Perto do fim — 75%</option>
+    </select></label>
+   <div class="v6-answers-title"><h3 id="v6-answers-heading">Escolhas e respostas</h3>
+    <button id="v6-add-choice" class="outline-btn" type="button">+ Nova opção</button></div>
+   <div id="v6-exp-entries" class="v6-exp-entries" aria-live="polite"></div>
+   <p class="v6-admin-helper" id="v6-exp-choice-help">Escreva uma opção e a reflexão que aparecerá quando o leitor a escolher.</p>
+   <label class="v3-check"><input type="checkbox" id="v6-exp-published">
+    Tornar esta experiência pública (rascunhos permanecem privados)</label>
+   <div class="editor-actions">
+    <button type="submit" class="btn btn-dark" id="v6-exp-save">Salvar experiência</button>
+    <button class="outline-btn" type="button" id="v6-exp-new">Nova experiência</button>
+   </div>
+   <p class="small-note" id="v6-exp-feedback" aria-live="polite" role="status"></p>
+  </form>
+  <div class="v6-admin-preview-area"><h3>Minhas experiências</h3><div id="v6-exp-list" aria-live="polite"></div>
+   <p class="v6-admin-note">As experiências dependem do SQL Biblioteca V6. Os demais textos e capítulos permanecem preservados.</p></div>
+ </div>
+</div>
 <div class="panel-section hidden" id="section-letters" role="tabpanel" aria-labelledby="tab-letters"><div class="panel-title"><div><h2>Correspondências recebidas</h2><p>As cartas não são públicas. As respostas são enviadas como Ms. Addams.</p></div><button class="outline-btn" type="button" id="refresh-letters">Atualizar cartas</button></div><div class="letter-tools">
 <label class="admin-field">Buscar correspondência<input id="letter-search" type="search" placeholder="Pseudônimo, e-mail, assunto ou mensagem…" autocomplete="off"></label>
 <label class="admin-field">Exibir<select id="letter-filter"><option value="pending">Pendentes</option><option value="unread">Não lidas</option><option value="replied">Respondidas</option><option value="all">Todas as ativas</option><option value="archived">Arquivadas</option></select></label>
@@ -272,4 +318,4 @@ a,button,input,textarea{transition:border-color .16s,box-shadow .16s,background-
  <div id="reader-radar" class="v4-radar-list" aria-live="polite"></div>
  <p id="reader-radar-feedback" class="small-note" aria-live="polite"></p></div>
 </div>
-</section></main><footer class="footer compact-footer"><p>© 2026 Ms. Addams. Todos os direitos reservados. · Acesso restrito</p></footer><script defer src="../assets/gabinete-v3.js?v=20261118-v4history"></script><script defer src="../assets/gabinete-v4.js?v=20261118-radar2"></script><script defer src="../assets/gabinete-v5.js?v=20261127-a"></script></body></html>
+</section></main><footer class="footer compact-footer"><p>© 2026 Ms. Addams. Todos os direitos reservados. · Acesso restrito</p></footer><script defer src="../assets/gabinete-v3.js?v=20261118-v4history"></script><script defer src="../assets/gabinete-v4.js?v=20261118-radar2"></script><script defer src="../assets/gabinete-v5.js?v=20261127-a"></script><script defer src="../assets/editor-entrelinhas-v6.js?v=20261128-v6a"></script></body></html>
