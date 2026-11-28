@@ -299,7 +299,22 @@ async function chapter(){
  const choose=(kind)=>records.find(r=>r.kind===kind&&r.chapter_slug===slug)||
    records.find(r=>r.kind===kind&&!r.chapter_slug);
  const mirror=choose('mirror')||defaultMirror;
- const aside=records.filter(r=>r.kind==='aside'&&r.chapter_slug===slug);
+ const authoredAsides=records.filter(r=>r.kind==='aside'&&r.chapter_slug===slug);
+ const chapterTitle=(chapters.find(x=>x.slug===slug)?.title||'').toLowerCase();
+ const exampleAside=chapterTitle.includes('amizade')
+  ?'Reconhecer que uma amizade se tornou conveniência não significa deixar de desejar o bem ao outro. Significa aprender que amor e disponibilidade não são a mesma coisa.'
+  :chapterTitle.includes('medo')
+  ?'Às vezes o medo toma emprestada a voz da intuição. A diferença aparece quando conseguimos perguntar se estamos reagindo ao presente ou apenas a uma lembrança.'
+  :chapterTitle.includes('coração')
+  ?'Nem todo coração ferido deseja deixar de amar. Às vezes, tudo o que procura é uma maneira de continuar sensível sem permitir que o machuquem da mesma forma.'
+  :chapterTitle.includes('desventura')
+  ?'Algumas desventuras não começam quando algo dá errado, mas no instante em que percebemos quanto tempo passamos tentando não enxergar aquilo que já estava diante de nós.'
+  :'Algumas histórias terminam em palavras. Outras continuam como perguntas que ainda não aprendemos a responder.';
+ const aside=authoredAsides.length?authoredAsides:[{
+   kind:'aside',title:'O Outro Lado da História',
+   prompt:'Uma reflexão complementar — não é um trecho do manuscrito original.',
+   position_pct:68,entries:[{label:'Entrelinhas',response:exampleAside}]
+ }];
  let configured=false;
  async function setup(paper){
    if(configured)return;
