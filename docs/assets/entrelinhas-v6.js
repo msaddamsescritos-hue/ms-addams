@@ -110,7 +110,7 @@ function modal(){
   }
  };
 }
-function addReturnLetter(chapters){
+function addReturnLetter(chapters,custom){
  const holder=$('v6-return-letter');
  if(!holder)return;
  const storage='msaddams_last_visit_v6';
@@ -127,10 +127,10 @@ function addReturnLetter(chapters){
  const fresh=Number.isFinite(publishedAt)&&publishedAt>previous;
  const inner=el('div','v6-return-inner'),copy=el('div','v6-return-copy');
  copy.append(el('span','v6-kicker','✧ UMA CARTA PARA QUEM VOLTOU'));
- copy.append(el('strong','','Há histórias que reconhecem seu retorno.'));
- copy.append(el('p','',fresh&&recent
+ copy.append(el('strong','',custom?.title||'Há histórias que reconhecem seu retorno.'));
+ copy.append(el('p','',custom?.prompt||(fresh&&recent
    ?'Um novo manuscrito encontrou seu lugar na biblioteca desde sua última visita.'
-   :'O mundo das entrelinhas continua aqui. Talvez hoje você encontre algo diferente.'));
+   :'O mundo das entrelinhas continua aqui. Talvez hoje você encontre algo diferente.')));
  const actions=el('div','v6-return-actions');
  const link=el('a','',fresh&&recent?'Descobrir o novo manuscrito ↗':'Revisitar os manuscritos ↗');
  link.href=fresh&&recent?'capitulo.html?slug='+encodeURIComponent(recent.slug):'#biblioteca';
@@ -163,7 +163,7 @@ function renderDrawer(configured){
 async function home(){
  const [chapters,records]=await Promise.all([readChapters(),experiences()]);
  renderDrawer(records.find(x=>x.kind==='drawer'));
- addReturnLetter(chapters);
+ addReturnLetter(chapters,records.find(x=>x.kind==='welcome'));
 }
 if(page==='home'){home();return;}
 
