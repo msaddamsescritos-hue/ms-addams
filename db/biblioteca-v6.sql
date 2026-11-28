@@ -5,7 +5,7 @@ begin;
 
 create table if not exists public.addams_experiences_v6 (
   id uuid primary key default gen_random_uuid(),
-  kind text not null check (kind in ('mirror','drawer','aside','doors','mural')),
+  kind text not null check (kind in ('mirror','drawer','aside','doors','mural','welcome')),
   chapter_slug text references public.chapters(slug) on update cascade on delete cascade,
   title text not null check(char_length(title) between 2 and 140),
   prompt text not null default '' check(char_length(prompt) <= 650),
@@ -19,7 +19,7 @@ create table if not exists public.addams_experiences_v6 (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   constraint addams_experience_scopes check
-    ((kind='drawer' and chapter_slug is null)
+    ((kind in ('drawer','welcome') and chapter_slug is null)
       or (kind in ('mirror','aside','mural') and chapter_slug is not null)
       or kind='doors')
 );
