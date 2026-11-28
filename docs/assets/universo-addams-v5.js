@@ -46,6 +46,48 @@
    relogio:{title:'O tempo das desventuras',copy:'Algumas histórias só compreendemos depois que o tempo passou. Descubra a sequência dos manuscritos.',target:'arquivo',label:'Explorar o Arquivo'},
    retrato:{title:'Quem é Ms. Addams?',copy:'A personagem é uma presença literária — confiante, misteriosa e sem rosto revelado. Este retrato é simbólico e não representa a identidade real da autora.',target:'autora',label:'Conhecer a autora'}
  };
+ // Cada objeto tem uma dica clara, uma reação visual e um destino útil.
+ const experiences={
+   chave:{hint:'A chave destranca o caminho para o Cofre das Entrelinhas.',
+     progress:'A chave está girando para revelar o Cofre...',whisper:'Uma porta se abre.'},
+   rosa:{hint:'A rosa leva às histórias organizadas por sentimento.',
+     progress:'A rosa está desabrochando...',whisper:'Cada flor guarda um sentimento.'},
+   pena:{hint:'A pena conduz à biblioteca de manuscritos.',
+     progress:'A pena está escrevendo uma confidência...',whisper:'As palavras permanecem...'},
+   relogio:{hint:'O relógio abre a linha do tempo dos capítulos publicados.',
+     progress:'Os ponteiros estão avançando pela história...',whisper:'O tempo revela histórias.'},
+   retrato:{hint:'O retrato revela a presença simbólica de Ms. Addams.',
+     progress:'As cortinas estão revelando um retrato simbólico...',whisper:'Nenhum rosto revelado.'}
+ };
+ const scene=document.querySelector('.v5-desk-scene');
+ const sceneGuide=$('v6-object-guide');
+ const ink=$('v6-ink-whisper');
+ const dialogNext=$('v6-dialog-next');
+ const sceneButtons=[...document.querySelectorAll('[data-cabinet-object]')];
+ let activeObjectButton=null;
+ let pendingDiscovery=null;
+ let discoverySequence=0;
+ function stopDiscovery(){
+   if(pendingDiscovery!==null){
+     window.clearTimeout(pendingDiscovery);
+     pendingDiscovery=null;
+   }
+   if(activeObjectButton)activeObjectButton.classList.remove('v6-activated');
+   activeObjectButton=null;
+   if(scene)scene.removeAttribute('data-active-object');
+   if(ink)ink.textContent='';
+ }
+ function showObjectHint(button){
+   const hint=experiences[button?.dataset.cabinetObject];
+   if(sceneGuide && hint && pendingDiscovery===null && !cabinet?.open){
+     sceneGuide.textContent=hint.hint+' Toque para descobrir.';
+   }
+ }
+ function defaultObjectHint(){
+   if(sceneGuide && pendingDiscovery===null && !cabinet?.open){
+     sceneGuide.textContent='Escolha um objeto para descobrir o seu destino.';
+   }
+ }
  const cabinet=$('v5-cabinet-dialog');
  const cabinetTitle=$('v5-cabinet-dialog-title');
  const cabinetCopy=$('v5-cabinet-dialog-copy');
@@ -64,16 +106,45 @@
    if(opener?.isConnected)opener.focus();
    opener=null;
  }
- document.querySelectorAll('[data-cabinet-object]').forEach(button=>{
+ sceneButtons.forEach(button=>{
+   button.addEventListener('pointerenter',()=>showObjectHint(button));
+   button.addEventListener('focus',()=>showObjectHint(button));
+   button.addEventListener('pointerleave',defaultObjectHint);
+   button.addEventListener('blur',defaultObjectHint);
    button.addEventListener('click',()=>{
-     const obj=objects[button.dataset.cabinetObject];
-     if(!obj)return;
-     cabinetTitle.textContent=obj.title;
-     cabinetCopy.textContent=obj.copy;
-     cabinetLink.textContent=obj.label+' ↗';
-     cabinetLink.href='#'+obj.target;
-     if($('v5-cabinet-status'))$('v5-cabinet-status').textContent='Você encontrou: '+obj.title+'.';
-     openDialog(cabinet,button);
+     const name=button.dataset.cabinetObject;
+     const obj=objects[name],effect=experiences[name];
+     if(!obj||!effect||!cabinet)return;
+     // Cancela uma descoberta anterior se o visitante tocar rapidamente em outro objeto.
+     stopDiscovery();
+     const sequence=++discoverySequence;
+     activeObjectButton=button;
+     button.classList.remove('v6-activated');
+     void button.offsetWidth; // reinicia o gesto quando o objeto é tocado novamente
+     button.classList.add('v6-activated');
+     if(scene){
+       scene.removeAttribute('data-active-object');
+       void scene.offsetWidth;
+       scene.dataset.activeObject=name;
+     }
+     if(ink)ink.textContent=effect.whisper;
+     if(sceneGuide)sceneGuide.textContent=effect.progress;
+     const statusNode=$('v5-cabinet-status');
+     if(statusNode)statusNode.textContent=effect.progress;
+     const reveal=()=>{
+       if(sequence!==discoverySequence)return;
+       pendingDiscovery=null;
+       cabinetTitle.textContent=obj.title;
+       cabinetCopy.textContent=obj.copy;
+       cabinetLink.textContent=obj.label+' ↗';
+       cabinetLink.href='#'+obj.target;
+       if(dialogNext)dialogNext.textContent='Continue a descoberta:';
+       if(sceneGuide)sceneGuide.textContent='Descoberta: '+obj.title+'. Você pode escolher outro objeto.';
+       if(statusNode)statusNode.textContent='Você encontrou: '+obj.title+'.';
+       openDialog(cabinet,button);
+     };
+     if(reduce())reveal();
+     else pendingDiscovery=window.setTimeout(reveal,730);
    });
  });
  $('v5-dialog-close')?.addEventListener('click',()=>closeDialog(cabinet));
@@ -87,6 +158,8 @@
  });
  cabinet?.addEventListener('click',event=>{if(event.target===cabinet)closeDialog(cabinet)});
  cabinet?.addEventListener('close',()=>{
+   stopDiscovery();
+   defaultObjectHint();
    if(opener?.isConnected)opener.focus();opener=null;
  });
 
